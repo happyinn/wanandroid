@@ -1,7 +1,7 @@
 [versions]
 agp = "8.13.2"
 kotlin = "2.0.21"
-coreKtx = "1.19.0"
+coreKtx = "1.16.0"
 junit = "4.13.2"
 junitVersion = "1.3.0"
 espressoCore = "3.7.0"
@@ -10,19 +10,14 @@ material = "1.14.0"
 activity = "1.13.0"
 constraintlayout = "2.2.1"
 
-#network dependency
-# OkHttp
 okhttp = "4.12.0"
 okhttp-interceptor = "4.12.0"
-# Retrofit
 retrofit = "2.11.0"
 retrofit-gson = "2.11.0"
-# Kotlin协程
 coroutines = "1.7.3"
-# Gson
 gson = "2.10.1"
-# mmkv
 mmkv = "1.3.9"
+viewpager2 = "1.0.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -49,6 +44,9 @@ coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-androi
 gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
 #mmkv 等价于SP，用于存储小型数据
 mmkv = {module = "com.tencent:mmkv" , version.ref = "mmkv"}
+
+# ViewPager2
+androidx-viewpager2 = { group = "androidx.viewpager2", name = "viewpager2", version.ref = "viewpager2" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

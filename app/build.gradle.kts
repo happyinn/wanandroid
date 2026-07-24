@@ -56,6 +56,10 @@ dependencies {
     //mmkv
     implementation(libs.mmkv)
 
+    //控件
+    //ViewPager2
+    implementation(libs.androidx.viewpager2)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

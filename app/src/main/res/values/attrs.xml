@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="CommonHeaderLayout">
+        <!-- 头部标题-->
+        <attr name="headerTitle" format="string" />
+        <!-- 头部右侧图标-->
+        <attr name="rightIcon" format="reference" />
+        <!-- 头部高度 -->
+        <attr name="headerHeight" format="dimension" />
+    </declare-styleable>
+</resources>

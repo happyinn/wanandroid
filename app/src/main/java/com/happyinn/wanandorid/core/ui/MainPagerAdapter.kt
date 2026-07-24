@@ -7,13 +7,15 @@ import com.happyinn.wanandorid.feature.home.HomeFragment
 import com.happyinn.wanandorid.feature.profile.ProfileFragment
 import com.happyinn.wanandorid.feature.project.ProjectFragment
 import com.happyinn.wanandorid.feature.tree.TreeFragment
+import kotlinx.coroutines.flow.MutableStateFlow
+
 /**
  * ViewPager2适配器
  */
 class MainPagerAdapter(activity: FragmentActivity) : FragmentStateAdapter(activity){
 
     private val fragments = listOf<Fragment>(
-        HomeFragment(),
+        HomeFragment(MutableStateFlow<UiState<String>>(UiState.Loading)),
         TreeFragment(),
         ProjectFragment(),
         ProfileFragment()

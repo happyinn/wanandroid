@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.happyinn.wanandorid.core.ui.HeaderLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:headerTitle="用户信息"
+    app:rightIcon="@drawable/ic_menu_home"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- TODO: Update blank fragment layout -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:textColor="@color/green"
+        android:text="@string/hello_blank_fragment" />
+
+</com.happyinn.wanandorid.core.ui.HeaderLayout>

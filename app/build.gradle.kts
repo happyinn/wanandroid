@@ -47,11 +47,15 @@ dependencies {
     //network
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.gson)
-    implementation(libs.coroutines.core)
-    implementation(libs.coroutines.android)
     implementation(libs.okhttp.logging.interceptor)
     implementation(libs.okhttp)
     implementation(libs.gson)
+
+    //协程
+    implementation(libs.coroutines.core)
+    implementation(libs.coroutines.android)
+    implementation(libs.lifecycle.runtime.ktx)
+    implementation(libs.lifecycle.viewmodel.ktx)
 
     //mmkv
     implementation(libs.mmkv)

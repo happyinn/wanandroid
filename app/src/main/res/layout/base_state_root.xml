@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- 加载 -->
+    <include
+        android:id="@+id/view_state_loading"
+        layout="@layout/layout_state_loading"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"/>
+
+    <!-- 业务内容区域：这个布局ID留给业务页面填充自己的列表/详情 -->
+    <FrameLayout
+        android:id="@+id/view_state_content_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"/>
+
+    <!-- 空页面 -->
+    <include
+        android:id="@+id/view_state_empty"
+        layout="@layout/layout_state_empty"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"/>
+
+    <!-- 错误页（带重试按钮） -->
+    <include
+        android:id="@+id/view_state_error"
+        layout="@layout/layout_state_error"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"/>
+</FrameLayout>

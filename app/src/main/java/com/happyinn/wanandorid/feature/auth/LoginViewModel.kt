@@ -1,10 +1,12 @@
 package com.happyinn.wanandorid.feature.auth
 
+import android.content.Intent
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.happyinn.wanandorid.MainActivity
 import com.happyinn.wanandorid.WanAndroidApplication
 import com.happyinn.wanandorid.core.logging.LogUtils
 import com.happyinn.wanandorid.core.mmkv.MmkvManager
@@ -21,6 +23,7 @@ class LoginViewModel : ViewModel() {
         private const val CHECKED_KEY = "rememberLogin"
         private const val USERNAME_KEY = "username"
         private const val PASSWORD_KEY = "password"
+
     }
     private val _uiState = MutableStateFlow<UiState<Any>>(UiState.Content<Any>(null))
     val uiState : StateFlow<UiState<Any>> = _uiState
@@ -52,14 +55,14 @@ class LoginViewModel : ViewModel() {
                 val result = WanAndroidNetwork.login(username, password)
                 if(result.errorCode == 0){
                     //跳转首页
-
-                    //此处应该协程常量
-                    MmkvManager.putString(USERNAME_KEY,username)
-                    MmkvManager.putString(PASSWORD_KEY,password)
-                    MmkvManager.putBoolean(CHECKED_KEY,_rememberLogin.value == true)
+                    _uiState.value = UiState.Navigation
+                    //弹出登录成功提示框
+                    ToastManager.show(WanAndroidApplication.context,"登录成功")
+                    LogUtils.d(TAG,"Login Success")
                 }else{
                     //弹出登录失败提示框
                     ToastManager.show(WanAndroidApplication.context,result.errorMsg)
+                    LogUtils.d(TAG,"Login Failed")
                 }
             }catch (e : Exception){
                 LogUtils.e(TAG , "网络异常：${e.message}",e)
@@ -83,6 +86,16 @@ class LoginViewModel : ViewModel() {
 
     fun rememberLogin(checked: Boolean) {
         _rememberLogin.value = checked
+        //此处应该协程常量
+        if(_rememberLogin.value == true) {
+            MmkvManager.putString(USERNAME_KEY, username.value?:"")
+            MmkvManager.putString(PASSWORD_KEY, password.value?:"")
+            MmkvManager.putBoolean(CHECKED_KEY, _rememberLogin.value == true)
+        }else{
+            MmkvManager.remove(USERNAME_KEY)
+            MmkvManager.remove(PASSWORD_KEY)
+            MmkvManager.remove(CHECKED_KEY)
+        }
     }
 
     fun initData() {

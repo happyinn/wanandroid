@@ -91,6 +91,9 @@ abstract class BaseStateActivity<T> : AppCompatActivity() {
                 viewError?.visibility = View.VISIBLE
                 tvErrorMsg?.text = uiState.message
             }
+            is UiState.Navigation -> {
+
+            }
         }
     }
 

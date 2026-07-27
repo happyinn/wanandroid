@@ -1,15 +1,21 @@
 package com.happyinn.wanandorid.feature.auth
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
 import androidx.activity.viewModels
 import androidx.core.widget.addTextChangedListener
+import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
+import com.happyinn.wanandorid.MainActivity
 import com.happyinn.wanandorid.R
 import com.happyinn.wanandorid.core.ui.BaseStateActivity
 import com.happyinn.wanandorid.core.ui.UiState
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+import kotlin.jvm.java
 
 class LoginActivity : BaseStateActivity<Any>() {
 
@@ -28,6 +34,11 @@ class LoginActivity : BaseStateActivity<Any>() {
         loginBtn = findViewById(R.id.loginButton)
         rememberCheckBox = findViewById(R.id.rememberLogin_checkBox)
 
+        loginViewModel.initData()
+        usernameEditText.setText(loginViewModel.username.value)
+        passwordEditText.setText(loginViewModel.password.value)
+        rememberCheckBox.isChecked = loginViewModel.rememberLogin.value ?: false
+
         loginBtn.setOnClickListener {
             loginViewModel.login()
         }
@@ -45,6 +56,14 @@ class LoginActivity : BaseStateActivity<Any>() {
         rememberCheckBox.setOnCheckedChangeListener {
             _, isChecked ->
             loginViewModel.rememberLogin(isChecked)
+        }
+
+        lifecycleScope.launch {
+            uiStateFlow.collect { uiState ->
+                if (uiState == UiState.Navigation) {
+                    startActivity(Intent(this@LoginActivity, MainActivity::class.java))
+                }
+            }
         }
     }
 

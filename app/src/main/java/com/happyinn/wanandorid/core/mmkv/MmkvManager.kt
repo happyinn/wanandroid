@@ -42,6 +42,9 @@ object MmkvManager {
         mmkv.putInt(COOKIE_KEY , 0)
     }
 
+    //---------------------清楚存在的某个key-------------------
+    fun remove(key : String) = mmkv.remove(key)
+
     //---------------------判断是否存在某个key-------------------
     //判断是否存在cookie
     fun hasCookie() = mmkv.contains(COOKIE_KEY)

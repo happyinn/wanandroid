@@ -103,6 +103,9 @@ abstract class BaseStateFragment<T> : Fragment() {
                 viewError?.visibility = View.VISIBLE
                 tvErrorMsg?.text = uiState.message
             }
+            is UiState.Navigation -> {
+
+            }
         }
     }
 

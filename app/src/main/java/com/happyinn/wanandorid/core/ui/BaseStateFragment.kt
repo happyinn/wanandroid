@@ -108,7 +108,7 @@ abstract class BaseStateFragment<T> : Fragment() {
 
     // ========== 子类必须实现抽象方法 ==========
     /** 渲染业务数据，填充页面控件 */
-    protected abstract fun bindContentData(data: T)
+    protected abstract fun bindContentData(data: T?)
 
     /** 错误页点击重试，重新请求接口 */
     protected abstract fun onRetryClick()

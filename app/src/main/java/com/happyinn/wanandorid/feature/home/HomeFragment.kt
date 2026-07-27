@@ -24,9 +24,10 @@ class HomeFragment(override val uiStateFlow: StateFlow<UiState<String>>) : BaseS
          return super.onCreateView(inflater, container, savedInstanceState)
     }
 
-    override fun bindContentData(data: String) {
+    override fun bindContentData(data: String?) {
         TODO("Not yet implemented")
     }
+
 
     override fun onRetryClick() {
         TODO("Not yet implemented")

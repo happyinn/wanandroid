@@ -22,6 +22,8 @@ viewpager2 = "1.0.0"
 lifecycleRuntimeKtx = "2.7.0"
 lifecycleViewModelKtx = "2.7.0"
 
+splashscreen = "1.0.1"
+
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -53,6 +55,8 @@ androidx-viewpager2 = { group = "androidx.viewpager2", name = "viewpager2", vers
 # 新增 lifecycle 依赖（解决 repeatOnLifecycle 找不到）
 lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }
 lifecycle-viewmodel-ktx = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-ktx", version.ref = "lifecycleViewModelKtx" }
+
+core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "splashscreen" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

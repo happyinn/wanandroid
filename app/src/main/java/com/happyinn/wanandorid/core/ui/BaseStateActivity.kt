@@ -96,7 +96,7 @@ abstract class BaseStateActivity<T> : AppCompatActivity() {
 
     // ========== 抽象方法，子类必须实现 ==========
     /** 业务数据绑定，仅处理自己页面的列表/控件赋值 */
-    protected abstract fun bindContentData(data: T)
+    protected abstract fun bindContentData(data: T?)
 
     /** 错误页点击重试，子类实现重新请求接口逻辑 */
     protected abstract fun onRetryClick()

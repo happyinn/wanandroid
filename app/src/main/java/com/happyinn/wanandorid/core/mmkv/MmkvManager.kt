@@ -24,6 +24,8 @@ object MmkvManager {
 
     fun getString(key: String) = mmkv.getString(key,null)
 
+    fun getBoolean(key : String) = mmkv.getBoolean(key,false)
+
     //------------------存放数据-----------------
     fun putInt(key: String , value : Int) {
         mmkv.putInt(key,value)
@@ -31,6 +33,9 @@ object MmkvManager {
 
     fun putString(key: String , value : String){
         mmkv.putString(key,value)
+    }
+    fun putBoolean(key: String , value : Boolean){
+        mmkv.putBoolean(key,value)
     }
 
     fun putCookie() {

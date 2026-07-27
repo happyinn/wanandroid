@@ -50,19 +50,18 @@ dependencies {
     implementation(libs.okhttp.logging.interceptor)
     implementation(libs.okhttp)
     implementation(libs.gson)
-
     //协程
     implementation(libs.coroutines.core)
     implementation(libs.coroutines.android)
     implementation(libs.lifecycle.runtime.ktx)
     implementation(libs.lifecycle.viewmodel.ktx)
-
     //mmkv
     implementation(libs.mmkv)
-
     //控件
     //ViewPager2
     implementation(libs.androidx.viewpager2)
+    //splash
+    implementation(libs.core.splashscreen)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

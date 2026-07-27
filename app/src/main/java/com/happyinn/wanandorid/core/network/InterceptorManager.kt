@@ -1,17 +1,18 @@
 package com.happyinn.wanandorid.core.network
 
-import android.nfc.Tag
+import android.content.Intent
 import android.util.Log
+import androidx.core.content.ContextCompat.startActivity
+import com.happyinn.wanandorid.WanAndroidApplication
 import com.happyinn.wanandorid.core.logging.LogUtils
 import com.happyinn.wanandorid.core.mmkv.MmkvManager
+import com.happyinn.wanandorid.feature.auth.LoginActivity
 import okhttp3.Interceptor
 import okhttp3.Protocol
 import okhttp3.Request
-import okhttp3.RequestBody
 import okhttp3.Response
 import okio.Buffer
 import kotlin.apply
-
 object InterceptorManager {
 
     val logInterceptor: Interceptor by lazy { LogInterceptor() }
@@ -119,7 +120,7 @@ object InterceptorManager {
             //若不是登录请求且没有cookie，则跳转到登录页面
             if (!isLoginRequest and !MmkvManager.hasCookie()) {
 
-                //TODO跳转到登录页
+                //TODO跳转到登录页的逻辑需要补充进UI层
 
                 //拦截请求
                 return Response.Builder()
